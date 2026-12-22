@@ -5,6 +5,10 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+  issues: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -30,10 +34,42 @@ jobs:
 
       - name: Run unit tests & build Debug APK
         run: |
-          gradle testDebugUnitTest assembleDebug --no-daemon
+          set -o pipefail
+          gradle testDebugUnitTest assembleDebug --no-daemon 2>&1 | tee build.log
 
-      - name: Upload NetPulsePro-debug.apk
+      - name: Report build errors to Issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Build failed for commit ${{ github.sha }}."
+            echo '```'
+            grep -E "e: |ERROR:|FAILURE:|What went wrong|Unresolved|> Could not|Exception|FAILED|AAPT" -C 1 build.log | tail -n 120 || tail -n 120 build.log
+            echo '```'
+          } > error_body.md
+          gh issue create --title "CI Build Error (${{ github.run_number }})" --body-file error_body.md || true
+
+      - name: Copy APK & Upload Artifact
+        if: success()
+        run: |
+          mkdir -p output
+          cp app/build/outputs/apk/debug/app-debug.apk output/NetPulsePro-debug.apk
+
+      - name: Upload NetPulsePro-debug.apk Artifact
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: NetPulsePro-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: output/NetPulsePro-debug.apk
+
+      - name: Publish direct download Release (NetPulsePro-debug.apk)
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest output/NetPulsePro-debug.apk \
+            --title "NetPulse Pro (Debug APK)" \
+            --notes "Tải trực tiếp file NetPulsePro-debug.apk về điện thoại Android (Android 8.0–16, không cần Root)." \
+            --latest
