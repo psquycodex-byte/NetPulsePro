@@ -155,7 +155,7 @@ object DiscoveryAndPortEngine {
                 val endAt = System.currentTimeMillis() + 1800
                 while (System.currentTimeMillis() < endAt) {
                     val pkt = DatagramPacket(buf, buf.size)
-                    runCatching { sock.receive(pkt) }.onFailure { break }
+                    if (runCatching { sock.receive(pkt) }.isFailure) break
                     val ip = pkt.address.hostAddress ?: continue
                     val body = String(buf, 0, pkt.length, Charsets.UTF_8)
                     val xaddr = Regex("<[^>]*XAddrs>([^<]+)</[^>]*XAddrs>").find(body)?.groupValues?.get(1)?.trim().orEmpty()
@@ -187,7 +187,7 @@ object DiscoveryAndPortEngine {
                 val endAt = System.currentTimeMillis() + 1800
                 while (System.currentTimeMillis() < endAt) {
                     val pkt = DatagramPacket(buf, buf.size)
-                    runCatching { sock.receive(pkt) }.onFailure { break }
+                    if (runCatching { sock.receive(pkt) }.isFailure) break
                     val ip = pkt.address.hostAddress ?: continue
                     val body = String(buf, 0, pkt.length, Charsets.UTF_8)
                     val loc = Regex("(?i)LOCATION:\\s*(.+)").find(body)?.groupValues?.get(1)?.trim().orEmpty()
