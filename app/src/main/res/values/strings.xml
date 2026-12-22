@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">NetPulse Pro</string>
+    <string name="watcher_channel_name">Giám sát Host 24/7</string>
+    <string name="watcher_channel_desc">Thông báo trạng thái hoạt động của máy chủ và thiết bị mạng</string>
+    <string name="alert_channel_name">Cảnh báo rớt mạng</string>
+    <string name="alert_channel_desc">Cảnh báo ngay lập tức khi Host/Gateway ngừng phản hồi</string>
+    <string name="pcap_channel_name">Ghi gói tin PCAP</string>
+    <string name="pcap_channel_desc">Dịch vụ VPN nội bộ dùng để bắt gói tin và xuất file PCAP</string>
+</resources>

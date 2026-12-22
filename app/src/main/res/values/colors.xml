@@ -1,0 +1,6 @@
+<resources>
+    <color name="bg_dark">#0B0F17</color>
+    <color name="surface_dark">#131A26</color>
+    <color name="border_dark">#1E293B</color>
+    <color name="cyan_accent">#00E5FF</color>
+</resources>

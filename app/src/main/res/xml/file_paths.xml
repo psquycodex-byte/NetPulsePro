@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <files-path name="exports" path="exports/" />
+    <files-path name="pcap" path="pcap/" />
+    <files-path name="heatmaps" path="heatmaps/" />
+    <cache-path name="cache_exports" path="." />
+</paths>

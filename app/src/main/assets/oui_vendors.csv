@@ -1,0 +1,662 @@
+prefix,vendor
+00:0C:43,Ralink Technology
+00:13:10,Cisco-Linksys
+00:14:BF,Cisco-Linksys
+00:16:B6,Cisco-Linksys
+00:17:3F,Belkin
+00:18:F8,Cisco-Linksys
+00:1A:2B,Ayecom Technology
+00:1D:7E,Cisco-Linksys
+00:1E:58,D-Link
+00:1F:33,Netgear
+00:21:29,Cisco-Linksys
+00:22:3F,Netgear
+00:22:B0,D-Link
+00:23:CD,TP-Link
+00:24:01,D-Link
+00:24:B2,Netgear
+00:25:9C,Cisco-Linksys
+00:26:5A,D-Link
+00:26:F2,Netgear
+00:27:19,TP-Link
+00:31:92,TP-Link
+00:50:56,VMware
+00:0C:29,VMware
+08:00:27,Oracle VirtualBox
+00:15:5D,Microsoft Hyper-V
+00:E0:4C,Realtek
+00:0E:C6,ASIX Electronics
+00:1B:21,Intel
+00:1C:C0,Intel
+00:1E:67,Intel
+00:21:5C,Intel
+00:24:D7,Intel
+00:26:C6,Intel
+34:02:86,Intel
+3C:A9:F4,Intel
+40:25:C2,Intel
+48:51:B7,Intel
+60:57:18,Intel
+64:80:99,Intel
+68:05:CA,Intel
+74:E5:0B,Intel
+80:19:34,Intel
+84:3A:4B,Intel
+8C:EC:4B,Dell
+90:2B:34,Giga-Byte
+98:90:96,Dell
+A4:4C:C8,Dell
+B0:83:FE,Dell
+B8:CA:3A,Dell
+D0:67:E5,Dell
+D4:BE:D9,Dell
+F0:1F:AF,Dell
+F8:B1:56,Dell
+00:1A:4B,HP
+00:21:5A,HP
+00:25:B3,HP
+10:60:4B,HP
+2C:27:D7,HP
+3C:D9:2B,HP
+64:51:06,HP
+6C:3B:E5,HP
+70:5A:0F,HP
+94:57:A5,HP
+A0:D3:C1,HP
+C8:CB:B8,HP
+D4:85:64,HP
+FC:15:B4,HP
+00:21:86,Lenovo
+00:26:2D,Lenovo
+28:D2:44,Lenovo
+40:F0:2F,Lenovo
+54:EE:75,Lenovo
+60:D9:C7,Lenovo
+68:F7:28,Lenovo
+8C:16:45,Lenovo
+98:FA:9B,Lenovo
+C8:5B:76,Lenovo
+E8:2A:44,Lenovo
+00:11:32,Synology
+00:08:9B,QNAP Systems
+24:5E:BE,QNAP Systems
+90:09:D0,Synology
+00:04:20,Slim Devices
+00:0C:42,MikroTik
+18:FD:74,MikroTik
+2C:C8:1B,MikroTik
+48:8F:5A,MikroTik
+4C:5E:0C,MikroTik
+64:D1:54,MikroTik
+6C:3B:6B,MikroTik
+74:4D:28,MikroTik
+78:9A:18,MikroTik
+B8:69:F4,MikroTik
+C4:AD:34,MikroTik
+CC:2D:E0,MikroTik
+D4:CA:6D,MikroTik
+DC:2C:6E,MikroTik
+E4:8D:8C,MikroTik
+F4:1E:57,MikroTik
+00:15:6D,Ubiquiti Networks
+00:27:22,Ubiquiti Networks
+04:18:D6,Ubiquiti Networks
+18:E8:29,Ubiquiti Networks
+24:5A:4C,Ubiquiti Networks
+24:A4:3C,Ubiquiti Networks
+44:D9:E7,Ubiquiti Networks
+60:22:32,Ubiquiti Networks
+68:72:51,Ubiquiti Networks
+74:83:C2,Ubiquiti Networks
+78:45:58,Ubiquiti Networks
+80:2A:A8,Ubiquiti Networks
+B4:FB:E4,Ubiquiti Networks
+DC:9F:DB,Ubiquiti Networks
+E0:63:DA,Ubiquiti Networks
+F0:9F:C2,Ubiquiti Networks
+FC:EC:DA,Ubiquiti Networks
+00:00:0C,Cisco Systems
+00:01:42,Cisco Systems
+00:0A:41,Cisco Systems
+00:1B:D4,Cisco Systems
+00:21:D7,Cisco Systems
+00:24:14,Cisco Systems
+00:26:98,Cisco Systems
+00:50:F0,Cisco Systems
+1C:DF:0F,Cisco Systems
+2C:3F:38,Cisco Systems
+38:1C:1A,Cisco Systems
+40:55:39,Cisco Systems
+50:0F:80,Cisco Systems
+58:AC:78,Cisco Systems
+64:F6:9D,Cisco Systems
+70:CA:9B,Cisco Systems
+84:78:AC,Cisco Systems
+A0:E0:AF,Cisco Systems
+C4:0A:CB,Cisco Systems
+D0:72:DC,Cisco Systems
+F4:CF:E2,Cisco Systems
+00:0B:86,Aruba Networks (HPE)
+00:1A:1E,Aruba Networks (HPE)
+00:24:6C,Aruba Networks (HPE)
+04:BD:88,Aruba Networks (HPE)
+18:64:72,Aruba Networks (HPE)
+20:4C:03,Aruba Networks (HPE)
+24:DE:C6,Aruba Networks (HPE)
+34:FC:B9,Aruba Networks (HPE)
+40:E3:D6,Aruba Networks (HPE)
+6C:F3:7F,Aruba Networks (HPE)
+80:8D:B7,Aruba Networks (HPE)
+94:B4:0F,Aruba Networks (HPE)
+AC:A3:1E,Aruba Networks (HPE)
+D8:C7:C8,Aruba Networks (HPE)
+00:1A:A9,Ruijie Networks
+00:D0:F8,Ruijie Networks
+10:82:86,Ruijie Networks
+30:4B:07,Ruijie Networks
+58:69:6C,Ruijie Networks
+70:57:BF,Ruijie Networks
+80:05:88,Ruijie Networks
+C0:61:18,Ruijie Networks
+C4:70:AB,Ruijie Networks
+D4:61:FE,Ruijie Networks
+E8:F1:B0,Ruijie Networks
+00:18:82,Huawei Technologies
+00:1E:10,Huawei Technologies
+00:25:68,Huawei Technologies
+00:25:9E,Huawei Technologies
+00:46:4B,Huawei Technologies
+00:E0:FC,Huawei Technologies
+04:F9:38,Huawei Technologies
+08:19:A6,Huawei Technologies
+10:47:80,Huawei Technologies
+20:0B:C7,Huawei Technologies
+24:69:A5,Huawei Technologies
+28:6E:D4,Huawei Technologies
+38:F8:89,Huawei Technologies
+48:46:FB,Huawei Technologies
+54:89:98,Huawei Technologies
+60:DE:44,Huawei Technologies
+70:72:3C,Huawei Technologies
+80:B6:86,Huawei Technologies
+88:CE:FA,Huawei Technologies
+94:04:9C,Huawei Technologies
+A4:99:47,Huawei Technologies
+BC:25:E0,Huawei Technologies
+C8:D1:5E,Huawei Technologies
+D4:6A:A8,Huawei Technologies
+E0:24:7F,Huawei Technologies
+F4:C7:14,Huawei Technologies
+00:15:EB,ZTE Corporation
+00:19:C6,ZTE Corporation
+00:1E:73,ZTE Corporation
+00:22:93,ZTE Corporation
+00:25:12,ZTE Corporation
+00:26:ED,ZTE Corporation
+08:18:1A,ZTE Corporation
+14:60:80,ZTE Corporation
+18:44:E6,ZTE Corporation
+2C:26:C5,ZTE Corporation
+34:4B:50,ZTE Corporation
+4C:09:B4,ZTE Corporation
+64:13:6C,ZTE Corporation
+70:9F:2D,ZTE Corporation
+84:74:2A,ZTE Corporation
+94:A7:B7,ZTE Corporation
+A4:98:13,ZTE Corporation
+B4:B3:62,ZTE Corporation
+CC:7B:35,ZTE Corporation
+DC:02:8E,ZTE Corporation
+EC:8A:4C,ZTE Corporation
+F8:DF:A8,ZTE Corporation
+00:1E:E3,Viettel (VN)
+14:CC:20,TP-Link
+18:A6:F7,TP-Link
+1C:3B:F3,TP-Link
+20:DC:E6,TP-Link
+24:69:68,TP-Link
+28:2C:B2,TP-Link
+30:B5:C2,TP-Link
+34:96:72,TP-Link
+3C:84:6A,TP-Link
+40:3F:8C,TP-Link
+44:B3:2D,TP-Link
+50:3E:AA,TP-Link
+50:C7:BF,TP-Link
+54:C8:0F,TP-Link
+5C:A6:E6,TP-Link
+60:32:B1,TP-Link
+64:70:02,TP-Link
+68:FF:7B,TP-Link
+70:4F:57,TP-Link
+74:DA:88,TP-Link
+78:44:76,TP-Link
+80:8F:1D,TP-Link
+84:16:F9,TP-Link
+90:F6:52,TP-Link
+94:0C:6D,TP-Link
+98:DA:C4,TP-Link
+A0:F3:C1,TP-Link
+AC:84:C6,TP-Link
+B0:4E:26,TP-Link
+B0:BE:76,TP-Link
+C0:25:E9,TP-Link
+C4:E9:84,TP-Link
+CC:32:E5,TP-Link
+D4:6E:0E,TP-Link
+D8:07:B6,TP-Link
+E4:C3:2A,TP-Link
+E8:48:B8,TP-Link
+EC:08:6B,TP-Link
+F4:EC:38,TP-Link
+F8:1A:67,TP-Link
+00:0C:F6,Sitecom / VNPT Gateway
+00:13:46,D-Link
+00:19:E0,TP-Link
+00:22:B9,VNPT Technology
+04:8D:38,VNPT Technology
+10:7B:44,ASUS
+1C:87:2C,ASUS
+2C:4D:54,ASUS
+2C:FD:A1,ASUS
+30:85:A9,ASUS
+38:2C:4A,ASUS
+40:B0:76,ASUS
+4C:ED:FB,ASUS
+50:46:5D,ASUS
+60:45:CB,ASUS
+70:8B:CD,ASUS
+74:D0:2B,ASUS
+88:D7:F6,ASUS
+9C:5C:8E,ASUS
+AC:22:0B,ASUS
+AC:9E:17,ASUS
+B0:6E:BF,ASUS
+BC:AE:C5,ASUS
+C8:60:00,ASUS
+D8:50:E6,ASUS
+F0:79:59,ASUS
+F8:32:E4,ASUS
+00:1F:A4,FPT Telecom (DASAN/ZTE)
+00:07:26,FPT Telecom / Actiontec
+04:95:E6,Tenda Technology
+50:2B:73,Tenda Technology
+58:D9:D5,Tenda Technology
+B4:0F:3B,Tenda Technology
+C8:3A:35,Tenda Technology
+CC:2D:21,Tenda Technology
+D8:32:14,Tenda Technology
+E8:65:D4,Tenda Technology
+78:44:FD,Totolink (Zioncom)
+F4:28:53,Totolink (Zioncom)
+00:1D:0F,TP-Link
+00:12:12,Hikvision Digital
+08:A1:89,Hikvision Digital
+10:12:FB,Hikvision Digital
+18:68:CB,Hikvision Digital
+24:0F:9B,Hikvision Digital
+28:57:BE,Hikvision Digital
+44:19:B6,Hikvision Digital
+4C:BD:8F,Hikvision Digital
+54:C4:15,Hikvision Digital
+64:DB:8B,Hikvision Digital
+68:6D:BC,Hikvision Digital
+8C:E7:48,Hikvision Digital
+A4:14:37,Hikvision Digital
+BC:AD:28,Hikvision Digital
+C0:56:E3,Hikvision Digital
+C4:2F:90,Hikvision Digital
+D4:E8:53,Hikvision Digital
+E0:BA:AD,Hikvision Digital
+F4:4C:70,Hikvision Digital
+00:12:44,Dahua Technology
+14:A7:8B,Dahua Technology
+24:52:6A,Dahua Technology
+38:AF:29,Dahua Technology
+3C:EF:8C,Dahua Technology
+40:2C:76,Dahua Technology
+4C:11:BF,Dahua Technology
+6C:1C:71,Dahua Technology
+90:02:A9,Dahua Technology
+A0:BD:1D,Dahua Technology
+B4:A3:82,Dahua Technology
+BC:32:5F,Dahua Technology
+C0:39:5A,Dahua Technology
+D4:43:0E,Dahua Technology
+E0:50:8B,Dahua Technology
+F4:B1:C2,Dahua Technology
+00:62:6E,Ezviz (Hikvision)
+34:C9:3D,Ezviz (Hikvision)
+74:3F:C2,Ezviz (Hikvision)
+84:9A:40,Ezviz (Hikvision)
+C8:C9:A3,Espressif (IoT)
+24:0A:C4,Espressif (IoT)
+24:6F:28,Espressif (IoT)
+30:AE:A4,Espressif (IoT)
+3C:61:05,Espressif (IoT)
+40:F5:20,Espressif (IoT)
+48:3F:DA,Espressif (IoT)
+5C:CF:7F,Espressif (IoT)
+60:01:94,Espressif (IoT)
+68:C6:3A,Espressif (IoT)
+7C:9E:BD,Espressif (IoT)
+80:7D:3A,Espressif (IoT)
+84:0D:8E,Espressif (IoT)
+84:CC:A8,Espressif (IoT)
+94:B9:7E,Espressif (IoT)
+A4:CF:12,Espressif (IoT)
+AC:67:B2,Espressif (IoT)
+B4:E6:2D,Espressif (IoT)
+BC:DD:C2,Espressif (IoT)
+C4:4F:33,Espressif (IoT)
+CC:50:E3,Espressif (IoT)
+DC:4F:22,Espressif (IoT)
+EC:FA:BC,Espressif (IoT)
+F4:CF:A2,Espressif (IoT)
+2C:AA:8E,Wyze Labs / Imou
+98:8B:0A,Imou (Dahua)
+E4:24:6C,Imou (Dahua)
+00:03:93,Apple
+00:17:F2,Apple
+00:1C:B3,Apple
+00:25:00,Apple
+00:26:B0,Apple
+04:0C:CE,Apple
+10:DD:B1,Apple
+18:AF:61,Apple
+28:CF:E9,Apple
+34:36:3B,Apple
+3C:15:C2,Apple
+40:6C:8F,Apple
+4C:32:75,Apple
+54:26:96,Apple
+60:F8:1D,Apple
+68:AB:1E,Apple
+70:DE:E2,Apple
+78:31:C1,Apple
+80:E6:50,Apple
+8C:85:90,Apple
+98:01:A7,Apple
+A4:83:E7,Apple
+AC:BC:32,Apple
+B8:E8:56,Apple
+C4:2C:03,Apple
+D0:03:4B,Apple
+DC:A9:04,Apple
+E0:AC:CB,Apple
+F0:18:98,Apple
+F8:FF:C2,Apple
+00:07:AB,Samsung Electronics
+00:12:47,Samsung Electronics
+00:16:32,Samsung Electronics
+00:1D:25,Samsung Electronics
+00:23:39,Samsung Electronics
+04:18:0F,Samsung Electronics
+10:1D:C0,Samsung Electronics
+18:22:7E,Samsung Electronics
+24:4B:81,Samsung Electronics
+30:CD:A7,Samsung Electronics
+38:01:97,Samsung Electronics
+44:78:3E,Samsung Electronics
+50:01:BB,Samsung Electronics
+5C:3C:27,Samsung Electronics
+68:27:37,Samsung Electronics
+78:47:1D,Samsung Electronics
+84:25:DB,Samsung Electronics
+94:35:0A,Samsung Electronics
+A0:82:1F,Samsung Electronics
+B4:79:A7,Samsung Electronics
+C0:BD:D1,Samsung Electronics
+CC:07:AB,Samsung Electronics
+D4:87:D8,Samsung Electronics
+E4:7C:F9,Samsung Electronics
+F0:25:B7,Samsung Electronics
+04:CF:8C,Xiaomi Communications
+0C:1D:AF,Xiaomi Communications
+14:F6:5A,Xiaomi Communications
+18:59:36,Xiaomi Communications
+20:82:C0,Xiaomi Communications
+28:6C:07,Xiaomi Communications
+34:80:B3,Xiaomi Communications
+38:A4:ED,Xiaomi Communications
+44:23:7C,Xiaomi Communications
+50:64:2B,Xiaomi Communications
+58:44:98,Xiaomi Communications
+64:09:80,Xiaomi Communications
+64:CC:2E,Xiaomi Communications
+74:23:44,Xiaomi Communications
+78:11:DC,Xiaomi Communications
+80:35:C1,Xiaomi Communications
+9C:99:A0,Xiaomi Communications
+A4:50:46,Xiaomi Communications
+AC:C1:EE,Xiaomi Communications
+B0:E2:35,Xiaomi Communications
+C4:0B:CB,Xiaomi Communications
+D4:97:0B,Xiaomi Communications
+F0:B4:29,Xiaomi Communications
+F8:A4:5F,Xiaomi Communications
+00:25:D3,Oppo (Guangdong)
+1C:77:F6,Oppo (Guangdong)
+2C:5B:B8,Oppo (Guangdong)
+3C:FA:43,Oppo (Guangdong)
+5C:99:60,Oppo (Guangdong)
+70:B1:4E,Oppo (Guangdong)
+8C:0D:76,Oppo (Guangdong)
+A4:3B:FA,Oppo (Guangdong)
+BC:3A:EA,Oppo (Guangdong)
+DC:6D:CD,Oppo (Guangdong)
+E8:B2:AC,Oppo (Guangdong)
+B8:27:EB,Raspberry Pi Foundation
+DC:A6:32,Raspberry Pi Foundation
+E4:5F:01,Raspberry Pi Foundation
+28:CD:C1,Raspberry Pi Trading
+D8:3A:DD,Raspberry Pi Trading
+00:04:4B,NVIDIA
+48:B0:2D,NVIDIA
+00:09:B0,Onkyo
+00:11:24,Apple Airport
+00:1D:6A,Alpha Networks
+00:23:69,Cisco-Linksys
+00:24:D6,Intel
+00:26:5B,Hitron Technologies
+00:50:43,Marvell Semiconductor
+00:A0:C9,Intel
+00:D0:59,Ambit Microsystems
+04:A1:51,Netgear
+10:0C:6B,Netgear
+20:E5:2A,Netgear
+28:C6:8E,Netgear
+2C:30:33,Netgear
+38:94:ED,Netgear
+4C:60:DE,Netgear
+6C:B0:CE,Netgear
+84:1B:5E,Netgear
+9C:3D:CF,Netgear
+A0:40:A0,Netgear
+B0:7F:B9,Netgear
+C0:3F:0E,Netgear
+C4:04:15,Netgear
+E0:46:9A,Netgear
+E4:F4:C6,Netgear
+00:1E:2A,Netgear
+00:08:5C,Zyxel Communications
+00:13:49,Zyxel Communications
+00:19:CB,Zyxel Communications
+40:4A:03,Zyxel Communications
+5C:F4:AB,Zyxel Communications
+B0:B2:DC,Zyxel Communications
+CC:5D:4E,Zyxel Communications
+00:17:C5,SonicWall
+00:0F:E2,H3C Technologies
+00:23:89,H3C Technologies
+38:91:D5,H3C Technologies
+00:09:0F,Fortinet
+00:1B:17,Palo Alto Networks
+00:04:96,Extreme Networks
+00:14:22,Dell
+00:18:8B,Dell
+00:1E:4F,Dell
+00:22:19,Dell
+00:24:E8,Dell
+00:26:B9,Dell
+00:19:B9,Dell
+00:0F:B5,Netgear
+00:14:6C,Netgear
+00:18:4D,Netgear
+00:1B:2F,Netgear
+00:17:9A,D-Link
+00:1B:11,D-Link
+00:1C:F0,D-Link
+00:21:91,D-Link
+14:D6:4D,D-Link
+1C:7E:E5,D-Link
+28:10:7B,D-Link
+34:08:04,D-Link
+5C:D9:98,D-Link
+78:54:2E,D-Link
+90:94:E4,D-Link
+B8:A3:86,D-Link
+C8:BE:19,D-Link
+E8:CC:18,D-Link
+F0:7D:68,D-Link
+FC:75:16,D-Link
+00:14:78,TP-Link
+00:23:54,ASUS
+00:26:18,ASUS
+00:1F:C6,ASUS
+00:0E:A6,ASUS
+00:11:2F,ASUS
+00:13:D4,ASUS
+00:15:F2,ASUS
+00:17:31,ASUS
+00:18:F3,ASUS
+00:1A:92,ASUS
+00:1B:FC,ASUS
+00:1D:60,ASUS
+00:1E:8C,ASUS
+00:22:15,ASUS
+00:24:8C,ASUS
+00:25:22,ASRock
+00:E0:18,ASUSTek
+00:1C:42,Parallels
+00:16:3E,Xen Virtual
+00:00:5E,IANA VRRP
+00:13:E8,Intel
+00:16:EA,Intel
+00:1F:3B,Intel
+00:21:6A,Intel
+00:22:FA,Intel
+00:23:14,Intel
+00:24:D2,Asus / Atheros
+00:03:7F,Atheros / Qualcomm
+00:17:7C,Smart Innovation
+00:1F:1F,Edimax Technology
+00:0E:2E,Edimax Technology
+74:DA:38,Edimax Technology
+80:1F:02,Edimax Technology
+00:1E:C9,Dell
+00:25:64,Dell
+00:0D:56,Dell
+00:0F:1F,Dell
+00:11:43,Dell
+00:12:3F,Dell
+00:13:72,Dell
+00:15:C5,Dell
+00:16:F0,Dell
+00:18:71,HP
+00:1A:4A,Qumranet (KVM)
+52:54:00,QEMU / KVM
+00:1A:6B,Universal Global (USI)
+00:1C:23,Dell
+00:1C:25,Hon Hai (Foxconn)
+00:22:68,Hon Hai (Foxconn)
+00:24:2C,Hon Hai (Foxconn)
+00:26:5E,Hon Hai (Foxconn)
+00:04:00,Lexmark Printer
+00:14:38,HP Printer
+00:17:A4,HP Printer
+00:21:B7,Lexmark Printer
+00:80:77,Brother Industries
+00:1B:A9,Brother Industries
+30:05:5C,Brother Industries
+00:00:48,Epson
+00:26:AB,Epson
+AC:18:26,Epson
+00:1E:8F,Canon
+18:0C:AC,Canon
+60:12:8B,Canon
+00:01:E6,HP JetDirect
+00:08:02,HP Compaq
+00:10:83,HP
+00:11:0A,HP
+00:11:85,HP
+00:12:79,HP
+00:13:21,HP
+00:15:60,HP
+00:16:35,HP
+00:17:08,HP
+00:19:BB,HP
+00:22:64,HP
+00:23:7D,HP
+00:24:81,HP
+00:1D:AA,DrayTek
+00:50:7F,DrayTek
+14:49:BC,DrayTek
+00:1A:EF,Loop Telecom
+00:0B:6A,Asiarock
+00:1B:77,Intel
+00:1F:E2,Foxconn
+00:23:4E,Foxconn
+00:24:2B,Foxconn
+00:26:22,Compal
+00:1F:16,Wistron
+00:26:1C,Wistron
+00:21:00,Gemtek (ISP CPE)
+00:26:82,Gemtek (ISP CPE)
+00:1A:2A,Arcadyan (ISP CPE)
+00:23:08,Arcadyan (ISP CPE)
+00:19:15,TECOM / ISP
+00:1D:19,Arcadyan
+00:1F:9F,Thomson / Technicolor
+00:24:D1,Thomson / Technicolor
+00:14:7F,Thomson / Technicolor
+00:0E:50,Thomson / Technicolor
+00:18:9B,Thomson / Technicolor
+00:1C:A2,Cisco
+00:1D:45,Cisco
+00:1E:13,Cisco
+00:1E:BE,Cisco
+00:1F:6C,Cisco
+00:1F:CA,Cisco
+00:21:55,Cisco
+00:22:55,Cisco
+00:23:04,Cisco
+00:24:97,Cisco
+00:25:45,Cisco
+00:26:0B,Cisco
+00:27:0D,Cisco
+00:0F:23,Cisco
+00:12:00,Cisco
+00:13:19,Cisco
+00:14:69,Cisco
+00:15:2B,Cisco
+00:16:46,Cisco
+00:17:0E,Cisco
+00:18:18,Cisco
+00:19:55,Cisco
+00:1A:6C,Cisco
+00:1B:0D,Cisco
+00:01:43,Cisco
+00:02:16,Cisco
+00:03:6B,Cisco
+00:04:4D,Cisco
+00:05:31,Cisco
+00:06:28,Cisco
+00:07:0E,Cisco
+00:08:20,Cisco
+00:09:11,Cisco
+00:0B:45,Cisco
+00:0C:85,Cisco
+00:0D:28,Cisco
+00:0E:38,Cisco
+00:0F:34,Cisco
