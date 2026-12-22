@@ -66,33 +66,36 @@ object ChannelRatingEngine {
             for (ap in filtered) {
                 if (ap.isCurrent) continue
                 val apCenter = if (ap.centerFreq0Mhz > 0) ap.centerFreq0Mhz else ap.frequencyMhz
-                val halfWidth = (ap.channelWidthMhz.coerceAtLeast(20) / 2.0) + if (targetBand == WifiBand.BAND_2_4) 1.0 else 0.0
+                val apHalfWidth = if (targetBand == WifiBand.BAND_2_4 && ap.channelWidthMhz <= 20) 11.0 else (ap.channelWidthMhz.coerceAtLeast(20) / 2.0)
+                val targetHalfWidth = if (targetBand == WifiBand.BAND_2_4) 11.0 else 10.0
                 val diff = abs(targetFreq - apCenter).toDouble()
+                val overlapSpan = apHalfWidth + targetHalfWidth - diff
+
+                // Normalized signal strength factor (strongly penalizes APs above -65 dBm)
+                val rssiNorm = ((ap.rssi + 95).coerceIn(0, 65) / 65.0)
+                val powerWeight = rssiNorm * rssiNorm // quadratic mirrors logarithmic dBm impact
 
                 if (ap.channel == ch) {
                     sameChannelCount++
                     maxRssi = maxOf(maxRssi, ap.rssi)
-                    // Strong co-channel AP penalizes heavily
-                    val weight = ((ap.rssi + 100).coerceIn(0, 70) / 70.0)
-                    penalty += 1.2 + weight * 1.6
-                } else if (diff < halfWidth + 10.0) {
+                    penalty += 0.9 + powerWeight * 3.0
+                } else if (overlapSpan > 0.0) {
                     overlappingCount++
                     maxRssi = maxOf(maxRssi, ap.rssi)
-                    val overlapFactor = (1.0 - (diff / (halfWidth + 10.0))).coerceIn(0.0, 1.0)
-                    val weight = ((ap.rssi + 100).coerceIn(0, 70) / 70.0)
-                    // Adjacent channel interference on 2.4 GHz is worse than co-channel
-                    val aciMultiplier = if (targetBand == WifiBand.BAND_2_4) 1.4 else 0.9
-                    penalty += overlapFactor * (0.5 + weight * aciMultiplier)
+                    val overlapRatio = (overlapSpan / (targetHalfWidth * 2.0)).coerceIn(0.0, 1.0)
+                    // Adjacent channel interference (ACI) on 2.4 GHz corrupts OFDM frames worse than CCI
+                    val aciFactor = if (targetBand == WifiBand.BAND_2_4) 1.55 else 0.95
+                    penalty += overlapRatio * (0.45 + powerWeight * 2.8) * aciFactor
                 }
             }
 
             // Slight preference for non-overlapping 1, 6, 11 on 2.4 GHz
             if (targetBand == WifiBand.BAND_2_4 && ch !in listOf(1, 6, 11)) {
-                penalty += 0.35
+                penalty += 0.45
             }
 
-            val stars = (5.0 - penalty * 0.55).coerceIn(0.5, 5.0)
-            val congestion = (penalty / 8.0).toFloat().coerceIn(0f, 1f)
+            val stars = (5.0 - penalty * 0.68).coerceIn(0.5, 5.0)
+            val congestion = (penalty / 7.5).toFloat().coerceIn(0f, 1f)
 
             ChannelScore(
                 channel = ch,

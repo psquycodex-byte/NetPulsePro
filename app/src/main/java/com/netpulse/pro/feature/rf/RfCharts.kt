@@ -67,10 +67,10 @@ fun ChannelGraphCanvas(
 ) {
     val filtered = if (band == WifiBand.ALL) aps else aps.filter { it.band == band }
     val (minFreq, maxFreq) = when (band) {
-        WifiBand.BAND_2_4 -> 2400f to 2484f
-        WifiBand.BAND_5 -> 5150f to 5885f
-        WifiBand.BAND_6 -> 5925f to 6450f
-        WifiBand.ALL -> 2400f to 2484f
+        WifiBand.BAND_2_4 -> 2398f to 2490f
+        WifiBand.BAND_5 -> 5160f to 5885f
+        WifiBand.BAND_6 -> 5935f to 6440f
+        WifiBand.ALL -> 2398f to 2490f
     }
 
     val minDbm = -100f
@@ -79,13 +79,13 @@ fun ChannelGraphCanvas(
     Canvas(
         modifier = modifier
             .fillMaxWidth()
-            .height(220.dp)
+            .height(240.dp)
             .clip(RoundedCornerShape(10.dp))
             .background(Color(0xFF070A10))
             .border(1.dp, BorderDark, RoundedCornerShape(10.dp))
-            .padding(12.dp)
+            .padding(start = 8.dp, end = 10.dp, top = 16.dp, bottom = 10.dp)
     ) {
-        val leftPad = 34.dp.toPx()
+        val leftPad = 30.dp.toPx()
         val bottomPad = 20.dp.toPx()
         val plotW = size.width - leftPad
         val plotH = size.height - bottomPad
@@ -95,43 +95,101 @@ fun ChannelGraphCanvas(
             textSize = 9.sp.toPx()
             isAntiAlias = true
         }
+        val highlightChPaint = android.graphics.Paint().apply {
+            color = android.graphics.Color.parseColor("#00E5FF")
+            textSize = 9.5.sp.toPx()
+            isFakeBoldText = true
+            isAntiAlias = true
+            textAlign = android.graphics.Paint.Align.CENTER
+        }
+        val chPaint = android.graphics.Paint().apply {
+            color = android.graphics.Color.parseColor("#64748B")
+            textSize = 8.5.sp.toPx()
+            isAntiAlias = true
+            textAlign = android.graphics.Paint.Align.CENTER
+        }
 
         // Horizontal dBm grid
-        listOf(-30, -50, -70, -90).forEach { dbm ->
+        listOf(-30, -40, -50, -60, -70, -80, -90, -100).forEach { dbm ->
             val y = plotH * (1f - (dbm - minDbm) / (maxDbm - minDbm))
-            drawLine(BorderDark, Offset(leftPad, y), Offset(size.width, y), strokeWidth = 1f)
-            drawContext.canvas.nativeCanvas.drawText("$dbm", 2f, y + 4f, textPaint)
+            val isMajor = dbm % 20 == 0 || dbm == -30 || dbm == -90
+            drawLine(
+                color = if (isMajor) BorderDark else BorderDark.copy(alpha = 0.45f),
+                start = Offset(leftPad, y),
+                end = Offset(size.width, y),
+                strokeWidth = 1f
+            )
+            if (isMajor) {
+                drawContext.canvas.nativeCanvas.drawText("$dbm", 2f, y + 3.5f, textPaint)
+            }
         }
 
-        // Channel labels
+        // Channel vertical grid & labels
         val labels = when (band) {
-            WifiBand.BAND_2_4, WifiBand.ALL -> listOf(1 to 2412f, 6 to 2437f, 11 to 2462f, 13 to 2472f)
-            WifiBand.BAND_5 -> listOf(36 to 5180f, 52 to 5260f, 100 to 5500f, 149 to 5745f, 165 to 5825f)
-            WifiBand.BAND_6 -> listOf(1 to 5955f, 33 to 6115f, 65 to 6275f, 93 to 6415f)
+            WifiBand.BAND_2_4, WifiBand.ALL -> (1..13).map { ch -> ch to (2407f + ch * 5f) }
+            WifiBand.BAND_5 -> listOf(36 to 5180f, 48 to 5240f, 52 to 5260f, 64 to 5320f, 100 to 5500f, 149 to 5745f, 165 to 5825f)
+            WifiBand.BAND_6 -> listOf(1 to 5955f, 17 to 6035f, 33 to 6115f, 49 to 6195f, 65 to 6275f, 81 to 6355f, 93 to 6415f)
         }
+        val nonOverlapping24 = setOf(1, 6, 11)
         labels.forEach { (ch, freq) ->
             val x = leftPad + ((freq - minFreq) / (maxFreq - minFreq)) * plotW
-            drawLine(BorderDark.copy(alpha = 0.5f), Offset(x, 0f), Offset(x, plotH), strokeWidth = 1f)
-            drawContext.canvas.nativeCanvas.drawText("$ch", x - 6f, size.height - 2f, textPaint)
+            val isKey = (band == WifiBand.BAND_2_4 || band == WifiBand.ALL) && ch in nonOverlapping24
+            drawLine(
+                color = if (isKey) CyanAccent.copy(alpha = 0.22f) else BorderDark.copy(alpha = 0.35f),
+                start = Offset(x, 0f),
+                end = Offset(x, plotH),
+                strokeWidth = if (isKey) 1.4f else 0.8f
+            )
+            drawContext.canvas.nativeCanvas.drawText(
+                "$ch",
+                x,
+                size.height - 3f,
+                if (isKey) highlightChPaint else chPaint
+            )
         }
 
-        // Draw parabolic curves for each AP
-        filtered.take(18).forEachIndexed { idx, ap ->
+        // Sort weakest-first so strongest / current AP renders clearly on top
+        val sortedAps = filtered.take(18).sortedWith(compareBy<WifiApInfo> { it.isCurrent }.thenBy { it.rssi })
+        val placedLabels = mutableListOf<Pair<Float, Float>>()
+
+        sortedAps.forEachIndexed { idx, ap ->
             val color = if (ap.isCurrent) CyanAccent else GraphPalette[idx % GraphPalette.size]
             val center = (if (ap.centerFreq0Mhz > 0) ap.centerFreq0Mhz else ap.frequencyMhz).toFloat()
-            val halfW = (ap.channelWidthMhz.coerceAtLeast(20) / 2f)
-            val startX = leftPad + (((center - halfW) - minFreq) / (maxFreq - minFreq)) * plotW
-            val endX = leftPad + (((center + halfW) - minFreq) / (maxFreq - minFreq)) * plotW
-            val peakX = leftPad + ((center - minFreq) / (maxFreq - minFreq)) * plotW
+            val halfW = (if (ap.band == WifiBand.BAND_2_4 && ap.channelWidthMhz <= 20) 11f else ap.channelWidthMhz.coerceAtLeast(20) / 2f)
+            val startX = (leftPad + (((center - halfW) - minFreq) / (maxFreq - minFreq)) * plotW).coerceIn(leftPad, size.width)
+            val endX = (leftPad + (((center + halfW) - minFreq) / (maxFreq - minFreq)) * plotW).coerceIn(leftPad, size.width)
+            val peakX = (leftPad + ((center - minFreq) / (maxFreq - minFreq)) * plotW).coerceIn(leftPad, size.width)
             val clampedRssi = ap.rssi.toFloat().coerceIn(minDbm, maxDbm)
             val peakY = plotH * (1f - (clampedRssi - minDbm) / (maxDbm - minDbm))
 
+            // Mathematically exact WiFiAnalyzer OFDM flat-top bell curve (peak touches peakY exactly)
+            val span = (endX - startX).coerceAtLeast(8f)
+            val shoulder = span * 0.16f
             val path = Path().apply {
-                moveTo(startX.coerceIn(leftPad, size.width), plotH)
-                quadraticTo(peakX.coerceIn(leftPad, size.width), peakY - (plotH - peakY) * 0.45f, endX.coerceIn(leftPad, size.width), plotH)
+                moveTo(startX, plotH)
+                cubicTo(
+                    startX + shoulder * 0.45f, plotH,
+                    startX + shoulder * 0.65f, peakY,
+                    startX + shoulder, peakY
+                )
+                lineTo(endX - shoulder, peakY)
+                cubicTo(
+                    endX - shoulder * 0.65f, peakY,
+                    endX - shoulder * 0.45f, plotH,
+                    endX, plotH
+                )
             }
-            drawPath(path, color.copy(alpha = if (ap.isCurrent) 0.25f else 0.10f))
-            drawPath(path, color, style = Stroke(width = if (ap.isCurrent) 3.5f else 2f))
+            drawPath(path, color.copy(alpha = if (ap.isCurrent) 0.24f else 0.11f))
+            drawPath(path, color, style = Stroke(width = if (ap.isCurrent) 3.8f else 2.2f, cap = StrokeCap.Round))
+
+            // Exact peak-attached SSID + dBm label with simple collision avoidance
+            var labelY = (peakY - 5f).coerceAtLeast(10f)
+            for ((px, py) in placedLabels) {
+                if (kotlin.math.abs(peakX - px) < 76f && kotlin.math.abs(labelY - py) < 13f) {
+                    labelY = (py - 12f).coerceAtLeast(10f)
+                }
+            }
+            placedLabels.add(peakX to labelY)
 
             val labelPaint = android.graphics.Paint().apply {
                 this.color = android.graphics.Color.rgb(
@@ -139,14 +197,16 @@ fun ChannelGraphCanvas(
                     (color.green * 255).toInt(),
                     (color.blue * 255).toInt()
                 )
-                textSize = 9.sp.toPx()
+                textSize = if (ap.isCurrent) 9.5.sp.toPx() else 8.5.sp.toPx()
+                isFakeBoldText = ap.isCurrent
                 isAntiAlias = true
                 textAlign = android.graphics.Paint.Align.CENTER
             }
+            val labelText = "${ap.ssid.take(11)} ${ap.rssi}"
             drawContext.canvas.nativeCanvas.drawText(
-                ap.ssid.take(10),
-                peakX.coerceIn(leftPad + 20f, size.width - 20f),
-                (peakY - 4f).coerceAtLeast(12f),
+                labelText,
+                peakX.coerceIn(leftPad + 30f, size.width - 30f),
+                labelY,
                 labelPaint
             )
         }

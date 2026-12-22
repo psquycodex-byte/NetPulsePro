@@ -1,5 +1,7 @@
 package com.netpulse.pro.feature.speed
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -44,9 +46,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -141,8 +147,19 @@ fun SpeedScreen(
             SpeedSubTab.SPEEDTEST -> {
                 item {
                     val sp = state.speedtest
-                    FlukeCard(borderColor = CyanAccent.copy(alpha = 0.4f)) {
+                    val activeAccent = if (sp.isMeasuringUpload) SignalGreen else CyanAccent
+                    FlukeCard(borderColor = activeAccent.copy(alpha = 0.45f)) {
                         SectionHeader(title = "Speedtest đa luồng & Bufferbloat", subtitle = sp.phase)
+                        Spacer(Modifier.height(10.dp))
+
+                        OoklaSpeedometerGauge(
+                            mbps = if (sp.isRunning) sp.liveMbps else sp.downloadMbps,
+                            isUpload = sp.isMeasuringUpload,
+                            label = if (sp.isRunning) {
+                                if (sp.isMeasuringUpload) "UPLOAD LIVE" else "DOWNLOAD LIVE"
+                            } else "DOWNLOAD"
+                        )
+
                         Spacer(Modifier.height(10.dp))
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             MetricChip("DOWNLOAD", "${fmt(sp.downloadMbps)} Mbps", Modifier.weight(1f), CyanAccent)
@@ -150,7 +167,7 @@ fun SpeedScreen(
                             MetricChip(
                                 "BLOAT",
                                 sp.bufferbloatGrade,
-                                Modifier.weight(0.7f),
+                                Modifier.weight(0.68f),
                                 when (sp.bufferbloatGrade) {
                                     "A+", "A" -> SignalGreen
                                     "B", "C" -> SignalYellow
@@ -160,24 +177,32 @@ fun SpeedScreen(
                             )
                         }
                         Spacer(Modifier.height(8.dp))
-                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             MetricChip("Idle Ping", "${fmt(sp.idlePingMs)} ms", Modifier.weight(1f))
-                            MetricChip("Loaded Ping", "${fmt(sp.loadedPingMs)} ms", Modifier.weight(1f))
-                            MetricChip("Jitter / Loss", "${fmt(sp.jitterMs)}ms / ${sp.lossPercent.toInt()}%", Modifier.weight(1.2f))
+                            MetricChip("DL Loaded", "${fmt(if (sp.dlLoadedPingMs > 0) sp.dlLoadedPingMs else sp.loadedPingMs)} ms", Modifier.weight(1f), CyanAccent)
+                            MetricChip("UL Loaded", "${fmt(if (sp.ulLoadedPingMs > 0) sp.ulLoadedPingMs else sp.loadedPingMs)} ms", Modifier.weight(1f), SignalGreen)
                         }
-                        if (sp.throughputHistory.size >= 2) {
+                        Spacer(Modifier.height(6.dp))
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            MetricChip("Jitter", "${fmt(sp.jitterMs)} ms", Modifier.weight(1f))
+                            MetricChip("Packet Loss", "${sp.lossPercent.toInt()}%", Modifier.weight(1f), if (sp.lossPercent > 0) SignalRed else SignalGreen)
+                            MetricChip("Server", sp.serverLabel.take(14), Modifier.weight(1.3f), TextSecondary)
+                        }
+
+                        if (sp.throughputHistory.size >= 2 || sp.ulHistory.size >= 2) {
                             Spacer(Modifier.height(10.dp))
-                            SparklineCanvas(
-                                values = sp.throughputHistory,
-                                color = CyanAccent,
-                                modifier = Modifier.fillMaxWidth().height(90.dp)
+                            DualThroughputGraph(
+                                dlValues = sp.throughputHistory,
+                                ulValues = sp.ulHistory,
+                                modifier = Modifier.fillMaxWidth().height(96.dp)
                             )
                         }
+
                         Spacer(Modifier.height(10.dp))
                         LinearProgressIndicator(
                             progress = { sp.progress },
                             modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
-                            color = CyanAccent,
+                            color = activeAccent,
                             trackColor = SurfaceVariantDark
                         )
                         sp.errorMessage?.let {
@@ -603,6 +628,181 @@ private fun GeoTraceMap(hops: List<TraceHop>) {
             map.invalidate()
         }
     )
+}
+
+@Composable
+private fun OoklaSpeedometerGauge(
+    mbps: Double,
+    isUpload: Boolean,
+    label: String
+) {
+    // Non-linear scale: 0, 10, 50, 100, 250, 500, 1000 Mbps across 270 deg
+    val marks = listOf(0.0, 10.0, 50.0, 100.0, 250.0, 500.0, 1000.0)
+    val rawNorm = run {
+        val clamped = mbps.coerceIn(0.0, 1000.0)
+        var frac = 0.0
+        for (i in 0 until marks.lastIndex) {
+            if (clamped <= marks[i + 1]) {
+                val seg = (clamped - marks[i]) / (marks[i + 1] - marks[i])
+                frac = (i + seg) / (marks.size - 1)
+                break
+            }
+        }
+        if (clamped >= 1000.0) 1.0 else frac
+    }.toFloat()
+
+    val animNorm by animateFloatAsState(
+        targetValue = rawNorm,
+        animationSpec = tween(durationMillis = 260),
+        label = "speedGauge"
+    )
+    val accent = if (isUpload) SignalGreen else CyanAccent
+    val secondaryAccent = if (isUpload) CyanAccent else Color(0xFF2979FF)
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(210.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(modifier = Modifier.size(220.dp)) {
+            val stroke = 14.dp.toPx()
+            val arcSize = Size(size.width - stroke, size.height - stroke)
+            val topLeft = Offset(stroke / 2f, stroke / 2f)
+            val startAngle = 135f
+            val sweepTotal = 270f
+
+            // Track arc
+            drawArc(
+                color = SurfaceVariantDark,
+                startAngle = startAngle,
+                sweepAngle = sweepTotal,
+                useCenter = false,
+                topLeft = topLeft,
+                size = arcSize,
+                style = Stroke(width = stroke, cap = StrokeCap.Round)
+            )
+
+            // Active gradient arc
+            if (animNorm > 0.005f) {
+                drawArc(
+                    brush = Brush.sweepGradient(listOf(secondaryAccent, accent, accent)),
+                    startAngle = startAngle,
+                    sweepAngle = sweepTotal * animNorm,
+                    useCenter = false,
+                    topLeft = topLeft,
+                    size = arcSize,
+                    style = Stroke(width = stroke, cap = StrokeCap.Round)
+                )
+            }
+
+            // Scale labels
+            val cx = size.width / 2f
+            val cy = size.height / 2f
+            val labelRadius = arcSize.width / 2f - 22.dp.toPx()
+            val tickPaint = android.graphics.Paint().apply {
+                color = android.graphics.Color.parseColor("#94A3B8")
+                textSize = 9.5.sp.toPx()
+                isAntiAlias = true
+                textAlign = android.graphics.Paint.Align.CENTER
+            }
+            marks.forEachIndexed { idx, value ->
+                val f = idx.toFloat() / (marks.size - 1)
+                val angleRad = Math.toRadians((startAngle + f * sweepTotal).toDouble())
+                val tx = cx + (labelRadius * kotlin.math.cos(angleRad)).toFloat()
+                val ty = cy + (labelRadius * kotlin.math.sin(angleRad)).toFloat() + 4f
+                val lbl = if (value >= 1000.0) "1G" else value.toInt().toString()
+                drawContext.canvas.nativeCanvas.drawText(lbl, tx, ty, tickPaint)
+            }
+
+            // Smooth needle
+            val needleAngle = Math.toRadians((startAngle + animNorm * sweepTotal).toDouble())
+            val needleLen = arcSize.width / 2f - 34.dp.toPx()
+            val nx = cx + (needleLen * kotlin.math.cos(needleAngle)).toFloat()
+            val ny = cy + (needleLen * kotlin.math.sin(needleAngle)).toFloat()
+            drawLine(
+                color = Color.White,
+                start = Offset(cx, cy),
+                end = Offset(nx, ny),
+                strokeWidth = 4.dp.toPx(),
+                cap = StrokeCap.Round
+            )
+            drawCircle(color = accent, radius = 7.dp.toPx(), center = Offset(cx, cy))
+        }
+
+        Column(
+            modifier = Modifier.padding(top = 86.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(label, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = TextSecondary, letterSpacing = 1.sp)
+            MonoText(
+                text = fmt(mbps),
+                color = accent,
+                fontSize = 28.sp,
+                fontWeight = FontWeight.Bold
+            )
+            MonoText(
+                text = "Mbps (${fmt(mbps / 8.0)} MB/s)",
+                color = TextMuted,
+                fontSize = 11.sp
+            )
+        }
+    }
+}
+
+@Composable
+private fun DualThroughputGraph(
+    dlValues: List<Float>,
+    ulValues: List<Float>,
+    modifier: Modifier = Modifier
+) {
+    val maxVal = (maxOf(dlValues.maxOrNull() ?: 10f, ulValues.maxOrNull() ?: 10f)).coerceAtLeast(10f) * 1.15f
+    Column(modifier = modifier) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                .clip(RoundedCornerShape(8.dp))
+                .background(Color(0xFF070A10))
+                .border(1.dp, BorderDark, RoundedCornerShape(8.dp))
+                .padding(8.dp)
+        ) {
+            // Subtle mid horizontal grid
+            drawLine(BorderDark, Offset(0f, size.height / 2f), Offset(size.width, size.height / 2f), strokeWidth = 1f)
+
+            fun drawSeries(vals: List<Float>, col: Color) {
+                if (vals.size < 2) return
+                val linePath = Path()
+                val fillPath = Path()
+                val stepX = size.width / (vals.size - 1).coerceAtLeast(1)
+                vals.forEachIndexed { idx, v ->
+                    val x = idx * stepX
+                    val y = size.height * (1f - (v / maxVal).coerceIn(0f, 1f))
+                    if (idx == 0) {
+                        linePath.moveTo(x, y)
+                        fillPath.moveTo(x, size.height)
+                        fillPath.lineTo(x, y)
+                    } else {
+                        linePath.lineTo(x, y)
+                        fillPath.lineTo(x, y)
+                    }
+                }
+                fillPath.lineTo(size.width, size.height)
+                fillPath.close()
+                drawPath(fillPath, col.copy(alpha = 0.14f))
+                drawPath(linePath, col, style = Stroke(width = 3f, cap = StrokeCap.Round))
+            }
+
+            drawSeries(dlValues, CyanAccent)
+            drawSeries(ulValues, SignalGreen)
+        }
+        Spacer(Modifier.height(4.dp))
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            MonoText("● DL (Cyan)", fontSize = 9.sp, color = CyanAccent)
+            MonoText("● UL (Green)", fontSize = 9.sp, color = SignalGreen)
+            MonoText("Peak: ${fmt(maxVal / 1.15)} Mbps", fontSize = 9.sp, color = TextMuted)
+        }
+    }
 }
 
 private fun fmt(v: Double): String = String.format(Locale.US, "%.1f", v)
